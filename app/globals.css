@@ -10,6 +10,35 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Custom colors */
+  --color-primary: #050816;
+  --color-secondary: #aaa6c3;
+  --color-tertiary: #151030;
+  --color-white-100: #f3f3f3;
+  --color-black-100: #100d25;
+  --color-black-200: #090325;
+
+  /* Custom fonts */
+  --font-poppins: "Poppins", sans-serif;
+
+  /* Custom breakpoints */
+  --breakpoint-xs: 450px;
+
+  /* Custom spacing */
+  --spacing-7\.5: 1.875rem;
+  --spacing-8\.75: 2.1875rem;
+  --spacing-30: 7.5rem;
+  --spacing-35: 8.75rem;
+  --spacing-57\.5: 14.375rem;
+  --spacing-62\.5: 15.625rem;
+  --spacing-70: 17.5rem;
+  --spacing-75: 18.75rem;
+  --spacing-87\.5: 21.875rem;
+  --spacing-137\.5: 34.375rem;
+
+  /* Custom shadow */
+  --shadow-card: 0px 35px 120px -15px #211e35;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,3 +53,39 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Custom gradients */
+.violet-gradient {
+  background: linear-gradient(180deg, #804dee 0%, rgba(60, 51, 80, 0) 100%);
+}
+
+.black-gradient {
+  background: linear-gradient(180deg, #232631 0%, #0a0a0a 100%);
+}
+
+/* Hero pattern background */
+.bg-hero-pattern {
+  background-image: url('/herobg.png');
+}
+
+.green-pink-gradient {
+  background: linear-gradient(90deg, #00cea8 0%, #bf61ff 100%);
+}
+
+.blue-text-gradient {
+  background: linear-gradient(90deg, #56ccf2 0%, #2f80ed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-img_hover {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-img_hover:hover,
+div:hover > .card-img_hover {
+  opacity: 1;
+}
+
