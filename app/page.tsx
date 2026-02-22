@@ -47,7 +47,14 @@ const App = () => {
   }, []);
 
   return (
+
     <div className="bg-primary relative z-0">
+      <link
+        rel="icon"
+        href="/icon?<generated>"
+        type="image/<generated>"
+        sizes="<generated>"
+      />
       <div className="relative min-h-screen">
         <ParticlesBackground className="absolute inset-0 z-0 h-full w-full min-h-screen" />
         <div className="relative z-10">
