@@ -10,20 +10,32 @@ import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
 
+import { useEffect } from "react";
+
 const INITIAL_STATE = Object.fromEntries(
     Object.keys(config.contact.form).map((input) => [input, ""])
 );
 
-const emailjsConfig = {
-    serviceId: "service_9h8l7q9",
-    templateId: "template_9h8l7q9",
-    accessToken: "Zt9n8q9Zt9n8q9Zt9n8q9Zt9n8q9Zt9n8q9",
+const emailjsConfig: {
+    serviceId: string | undefined;
+    templateId: string | undefined;
+    accessToken: string | undefined;
+} = {
+    serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID as string | undefined,
+    templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID as string | undefined,
+    accessToken: process.env.NEXT_PUBLIC_EMAILJS_ACCESS_TOKEN as string | undefined,
 };
 
 const Contact = () => {
     const formRef = useRef<HTMLFormElement | null>(null);
     const [form, setForm] = useState(INITIAL_STATE);
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        if (emailjsConfig.accessToken) {
+            emailjs.init(emailjsConfig.accessToken);
+        }
+    }, []);
 
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | undefined
@@ -38,10 +50,28 @@ const Contact = () => {
         e.preventDefault();
         setLoading(true);
 
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(form.email)) {
+          alert('Please enter a valid email address.');
+          return;
+        }
+        
+        if (!form.name || !form.email || !form.message) {
+            alert('Please fill in all required fields.');
+            return;
+          }
+
+        if (!emailjsConfig.serviceId || !emailjsConfig.templateId || !emailjsConfig.accessToken) {
+            console.error("Missing EmailJS environment variables");
+            alert("Email service is not configured correctly.");
+            setLoading(false);
+            return;
+        }
+
         emailjs
             .send(
-                emailjsConfig.serviceId,
-                emailjsConfig.templateId,
+                emailjsConfig.serviceId!,
+                emailjsConfig.templateId!,
                 {
                     form_name: form.name,
                     to_name: config.html.fullName,
@@ -49,7 +79,7 @@ const Contact = () => {
                     to_email: config.html.email,
                     message: form.message,
                 },
-                emailjsConfig.accessToken
+                emailjsConfig.accessToken!
             )
             .then(
                 () => {

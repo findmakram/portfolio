@@ -30,9 +30,12 @@ import snorkelai from "./company/snorkelai.png";
 import outlierai from "./company/outlierai.png";
 import frontendsimplified from "./company/frontendsimplified.png";
 
-import carrent from "./carrent.png";
-import jobit from "./jobit.png";
-import tripguide from "./tripguide.png";
+import summarist from "./summarist.png";
+import nftmarketplace from "./nftmarketplace.png";
+import mylibrary from "./mylibrary.png";
+import ticketfinder from "./ticketfinder.png";
+import treactclone from "./tractclone.png";
+import skinstric from "./skinstric.png"
 
 export {
   logo,
@@ -64,7 +67,10 @@ export {
   snorkelai,
   outlierai,
   frontendsimplified,
-  carrent,
-  jobit,
-  tripguide,
+  summarist,
+  nftmarketplace,
+  mylibrary,
+  ticketfinder,
+  treactclone,
+  skinstric,
 };

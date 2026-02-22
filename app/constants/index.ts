@@ -30,11 +30,14 @@ import {
     snorkelai,
     outlierai,
     frontendsimplified,
-    carrent,
-    jobit,
-    tripguide,
+    skinstric,
+    summarist,
+    nftmarketplace,
+    mylibrary,
+    treactclone,
     threejs,
     firebase,
+    ticketfinder,
 } from "../assets";
 
 
@@ -67,7 +70,7 @@ const services: TService[] = [
         icon: backend.src,
     },
     {
-        title: "Content Creator",
+        title: "AI Engineer",
         icon: creator.src,
     },
 ];
@@ -151,10 +154,10 @@ const experiences: TExperience[] = [
         iconBg: "#E6DEDD",
         date: "Sep 2021 - Aug 2024",
         points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
+            "Delivered custom full-stack web applications using the MERN stack with a focus on performance, accessibility, and mobile responsiveness.",
+            "Integrated third-party services (Stripe, Firebase, SendGrid) to enable secure transactions, authentication, and automated notifications.",
+            "Applied frontend optimization techniques (lazy loading, image compression, code splitting) to achieve sub-2s load times.",
+            "Managed end-to-end project lifecycles, from requirements gathering to deployment, maintaining a 100% client satisfaction rating.",
         ],
     },
     {
@@ -164,10 +167,10 @@ const experiences: TExperience[] = [
         iconBg: "#E6DEDD",
         date: "June 2024 - Aug 2024",
         points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
+            "Built responsive, interactive single-page applications using React, JavaScript, HTML5, and TailwindCSS.",
+            "Enhanced UI/UX with animations, transitions, carousels, and skeleton loading states, improving perceived load time and user engagement.",
+            "Integrated REST APIs with Axios to dynamically render content, supporting pagination, routing, and state management.",
+            "Collaborated with designers and developers in an Agile environment, using Git/GitHub for version control and Figma for pixel-perfect implementation.",
         ],
     },
     {
@@ -177,10 +180,10 @@ const experiences: TExperience[] = [
         iconBg: "#E6DEDD",
         date: "Oct 2024 - Sep 2025",
         points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
+            "Evaluate and refine AI-generated code, software development solutions, and general knowledge content to improve accuracy, clarity, and contextual relevance in large language models (LLMs).",
+            "Apply software engineering expertise to assess React, JavaScript, Python, and algorithmic solutions for performance, security, and best practices.",
+            "Deliver high-quality feedback that enhances AI reasoning, code quality, and user experience across diverse domains.",
+            "Collaborate asynchronously in a distributed, high-accountability environment to support continuous AI model improvements.",
         ],
     },
     {
@@ -190,141 +193,143 @@ const experiences: TExperience[] = [
         iconBg: "#E6DEDD",
         date: "Dec 2025 - Present",
         points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
+            "Design and author multi-step, production-grade software engineering tasks for the Terminus benchmark, targeting sub-80% pass rates on state-of-the-art AI models.",
+            "Build deterministic, testable terminal-based environments using Docker, shell scripting, and Python to validate agent behavior end-to-end.",
+            "Write expert Oracle solutions and verification test suites to ensure correctness, reproducibility, and CI compliance.",
+            "Develop task specifications, metadata, and difficulty estimates aligned with internal benchmarking standards.",
+            "Collaborate within a peer-reviewed CI pipeline, iterating on tasks to meet strict quality, security, and non-cheating requirements.",
         ],
     },
 ];
 
 const projects: TProject[] = [
     {
-        name: "Car Rent",
+        name: "Skinstric",
         description:
-            "Web-based platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
-        tags: [
-            {
-                name: "react",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "mongodb",
-                color: "green-text-gradient",
-            },
-            {
-                name: "tailwind",
-                color: "pink-text-gradient",
-            },
-        ],
-        image: carrent.src,
-        sourceCodeLink: "https://github.com/",
-    },
-    {
-        name: "Job IT",
-        description:
-            "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
-        tags: [
-            {
-                name: "react",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "restapi",
-                color: "green-text-gradient",
-            },
-            {
-                name: "scss",
-                color: "pink-text-gradient",
-            },
-        ],
-        image: jobit.src,
-        sourceCodeLink: "https://github.com/",
-    },
-    {
-        name: "Trip Guide",
-        description:
-            "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
+            "Replaced a legacy codebase with a high-performance Next.js platform using Tailwind, GSAP, Lottie, and Three.js, integrating multiple APIs and delivering fully responsive, interactive experiences that cut load times by 35% and increased user engagement.",
         tags: [
             {
                 name: "nextjs",
                 color: "blue-text-gradient",
             },
             {
-                name: "supabase",
+                name: "tailwindcss",
                 color: "green-text-gradient",
             },
             {
-                name: "css",
+                name: "threejs",
                 color: "pink-text-gradient",
             },
         ],
-        image: tripguide.src,
-        sourceCodeLink: "https://github.com/",
+        image: skinstric.src,
+        sourceCodeLink: "https://github.com/pharaohmak/SkinstricAI",
     },
     {
-        name: "TGuide",
+        name: "Summarist",
         description:
-            "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
+            "Built a scalable web app with Firebase authentication, Stripe subscriptions, Redux state management, and multi-API integration for book browsing and audio playback, improving performance with debounced search and delivering instant navigation with full payment flows.",
         tags: [
             {
                 name: "nextjs",
                 color: "blue-text-gradient",
             },
             {
-                name: "supabase",
+                name: "typescript",
                 color: "green-text-gradient",
             },
             {
-                name: "css",
+                name: "firebase",
                 color: "pink-text-gradient",
             },
         ],
-        image: tripguide.src,
-        sourceCodeLink: "https://github.com/",
+        image: summarist.src,
+        sourceCodeLink: "https://github.com/pharaohmak/Summarist",
     },
     {
-        name: "Guide",
+        name: "NFT Marketplace",
         description:
-            "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
+            "Enhanced an NFT marketplace by integrating real-time API data, dynamic routing, skeleton loaders, and engaging animations, improving perceived load performance by 40%, speeding up navigation, and increasing user interaction and session engagement.",
         tags: [
             {
-                name: "nextjs",
+                name: "reactjs",
                 color: "blue-text-gradient",
             },
             {
-                name: "supabase",
+                name: "axios",
                 color: "green-text-gradient",
             },
             {
-                name: "css",
+                name: "aosanimations",
                 color: "pink-text-gradient",
             },
         ],
-        image: tripguide.src,
-        sourceCodeLink: "https://github.com/",
+        image: nftmarketplace.src,
+        sourceCodeLink: "https://github.com/pharaohmak/NFT-Marketplace",
     },
     {
-        name: "Trip",
+        name: "My Library",
         description:
-            "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
+            "Built a scalable React-based e-commerce platform, incorporating dynamic routing, persistent cart state management, responsive design, and performance enhancements that reduced load times by 30% and provided a seamless mobile-first user experience.",
         tags: [
             {
-                name: "nextjs",
+                name: "reactjs",
                 color: "blue-text-gradient",
             },
             {
-                name: "supabase",
+                name: "reactrouter",
                 color: "green-text-gradient",
             },
             {
-                name: "css",
+                name: "javascript",
                 color: "pink-text-gradient",
             },
         ],
-        image: tripguide.src,
-        sourceCodeLink: "https://github.com/",
+        image: mylibrary.src,
+        sourceCodeLink: "https://github.com/pharaohmak/My-Library",
     },
+    {
+        name: "Ticket Finder",
+        description:
+            "Built Ticket Finder, a responsive React + Bootstrap event discovery app with dynamic search by artist, location, or date, detailed attraction views, and interactive UI components (progress bar, navbar, smooth transitions) optimized for desktop and mobile.",
+        tags: [
+            {
+                name: "reactjs",
+                color: "blue-text-gradient",
+            },
+            {
+                name: "bootstrap",
+                color: "green-text-gradient",
+            },
+            {
+                name: "javascript",
+                color: "pink-text-gradient",
+            },
+        ],
+        image: ticketfinder.src,
+        sourceCodeLink: "https://github.com/pharaohmak/Ticket-Finder",
+    },
+    {
+        name: "TReact Clone",
+        description:
+            "Recreated the TReact design using semantic HTML, modern CSS (Flexbox/Grid, variables), and light JavaScript, delivering a pixel-accurate, fully responsive site that demonstrates strong layout, styling, and responsive design fundamentals.",
+        tags: [
+            {
+                name: "html",
+                color: "blue-text-gradient",
+            },
+            {
+                name: "css",
+                color: "green-text-gradient",
+            },
+            {
+                name: "javascript",
+                color: "pink-text-gradient",
+            },
+        ],
+        image: treactclone.src,
+        sourceCodeLink: "https://github.com/pharaohmak/TReact-Clone",
+    },
+
 ];
 
 export { services, technologies, experiences, projects };

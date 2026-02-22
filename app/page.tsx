@@ -12,6 +12,16 @@ import {
 } from "@/app/components";
 import { useEffect } from "react";
 import { config } from "./constants/config";
+import CalendlyEmbed from "./components/layout/CalendlyEmbed";
+import BackToTop from "./components/layout/BackToTop";
+
+declare global {
+  interface Window {
+    Calendly?: {
+      initBadgeWidget: (options: any) => void;
+    };
+  }
+}
 
 const ParticlesBackground = dynamic(
   () =>
@@ -53,6 +63,8 @@ const App = () => {
         <Contact />
         <StarsCanvas />
       </div>
+      <BackToTop />
+      <CalendlyEmbed />
     </div>
   );
 };
