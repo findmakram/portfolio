@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Makram Ibrahim - Portfolio",
-  description: "A collection of my work and projects",
+  description: "Explore Makram Ibrahim's portfolio showcasing exceptional web development expertise. Specializing in HTML5, CSS3, JavaScript, React, and Next.js to deliver high-performance, user-friendly websites and applications.",
+  keywords: "Frontend Developer, Web Development, Web Design, HTML5, CSS3, JavaScript, React, Next.js, Responsive Design, User Experience, Performance Optimization, React Native, Full-Stack Developer, Custom Web Applications, UI/UX Design"
 };
 
 export default function RootLayout({
