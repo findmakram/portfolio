@@ -30,6 +30,10 @@ type TConfig = {
             };
         };
     } & TSection;
+    socialLinks: {
+        label: string;
+        href: string;
+    }[];
     sections: {
         about: Required<TSection>;
         experience: TSection;
@@ -39,13 +43,13 @@ type TConfig = {
 
 export const config: TConfig = {
     html: {
-        title: "Makram Ibrahim — Portfolio",
+        title: "me@findmak.com",
         fullName: "Makram Musa Ibrahim",
         email: "me@findmak.com",
     },
     hero: {
-        name: "Mak",
-        p: ["I build innovative applications with", "modern technologies that solve real-world problems."]
+        name: "Makram Musa Ibrahim",
+        p: ["Frontend-focused software engineer with 3+ years building responsive web and mobile applications."]
     },
     contact: {
         p: "Get in touch",
@@ -62,31 +66,26 @@ export const config: TConfig = {
             },
         },
     },
+    socialLinks: [
+        { label: "Email", href: "mailto:me@findmak.com" },
+        { label: "GitHub", href: "https://github.com/findmakram" },
+        { label: "LinkedIn", href: "https://linkedin.com/in/mak-ibrahim" },
+    ],
     sections: {
         about: {
             p: "Introduction",
             h2: "Overview.",
-            content: `I am a software engineer with a strong passion for solving problems through innovative, high-performance tech solutions. 
-            I’ve worked with a range of technologies to build digital experiences that are fast, reliable, and a intuitive. 
-            I’m always exploring new ways to push the boundaries tech. 
-            I enjoy finding innovative solutions to complex problems. 
-            Whether I’m building from scratch or contributing to existing projects, 
-            I bring a hands-on, collaborative approach to everything I do.
-      
-      `,
+            content: `I’m a frontend-focused software engineer with 3+ years of experience building responsive web and mobile applications with React, Next.js, and TypeScript. I specialize in React, Next.js, TypeScript, React Native and Node.js, from polished front ends to the APIs, payments and databases behind them.`,
         },
         experience: {
             p: "What I have done so far",
             h2: "Work Experience.",
+            content: `I have worked in various roles, contributing to the development of web and mobile applications. My experience includes working with modern frontend frameworks and backend technologies.`,
         },
         works: {
             p: "My work",
             h2: "Projects.",
-            content: `Following projects showcases my skills and experience through
-            real-world examples of my work. Each project is briefly described with
-            links to code repositories and live demos in it. It reflects my
-            ability to solve complex problems, work with different technologies,
-            and manage projects effectively.`,
+            content: `Selected projects that reflect my engineering experience, including product interfaces, subscription flows, and application performance work.`,
         },
     },
 };

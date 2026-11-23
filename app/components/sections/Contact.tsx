@@ -10,9 +10,7 @@ import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
 
-import { useEffect } from "react";
-
-const INITIAL_STATE = Object.fromEntries(
+const INITIAL_STATE: Record<string, string> = Object.fromEntries(
     Object.keys(config.contact.form).map((input) => [input, ""])
 );
 
@@ -30,12 +28,8 @@ const Contact = () => {
     const formRef = useRef<HTMLFormElement | null>(null);
     const [form, setForm] = useState(INITIAL_STATE);
     const [loading, setLoading] = useState(false);
-
-    useEffect(() => {
-        if (emailjsConfig.accessToken) {
-            emailjs.init(emailjsConfig.accessToken);
-        }
-    }, []);
+    const [status, setStatus] = useState("");
+    const showEmailFallback = status.includes("email me directly") || status.includes("email directly");
 
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | undefined
@@ -45,31 +39,19 @@ const Contact = () => {
         setForm({ ...form, [name]: value });
     };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement> | undefined) => {
-        if (e === undefined) return;
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setLoading(true);
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(form.email)) {
-          alert('Please enter a valid email address.');
-          return;
-        }
-        
-        if (!form.name || !form.email || !form.message) {
-            alert('Please fill in all required fields.');
-            return;
-          }
 
         if (!emailjsConfig.serviceId || !emailjsConfig.templateId || !emailjsConfig.accessToken) {
             console.error("Missing EmailJS environment variables");
-            alert("Email service is not configured correctly.");
-            setLoading(false);
+            setStatus("The contact form is temporarily unavailable. Please email me directly.");
             return;
         }
 
-        emailjs
-            .send(
+        setLoading(true);
+        setStatus("");
+        try {
+            await emailjs.send(
                 emailjsConfig.serviceId!,
                 emailjsConfig.templateId!,
                 {
@@ -79,31 +61,25 @@ const Contact = () => {
                     to_email: config.html.email,
                     message: form.message,
                 },
-                emailjsConfig.accessToken!
-            )
-            .then(
-                () => {
-                    setLoading(false);
-                    alert("Thank you. I will get back to you as soon as possible.");
-
-                    setForm(INITIAL_STATE);
-                },
-                (error) => {
-                    setLoading(false);
-
-                    console.log(error);
-                    alert("Something went wrong.");
-                }
+                emailjsConfig.accessToken!,
             );
+            setForm(INITIAL_STATE);
+            setStatus("Thanks for reaching out. I’ll get back to you soon.");
+        } catch (error) {
+            console.error("Unable to send contact form", error);
+            setStatus("Your message could not be sent. Please try again or email me directly.");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
         <div
-            className={`flex flex-col-reverse gap-10 overflow-hidden xl:mt-12 xl:flex-row`}
+            className="flex min-w-0 flex-col-reverse gap-10 xl:mt-12 xl:flex-row"
         >
             <motion.div
                 variants={slideIn("left", "tween", 0.2, 1)}
-                className="bg-black-100 flex-[0.75] rounded-2xl p-8"
+                className="bg-black-100 min-w-0 flex-[0.75] rounded-2xl p-8"
             >
                 <Header useMotion={false} {...config.contact} />
 
@@ -126,6 +102,7 @@ const Contact = () => {
                                     value={form[`${input}`]}
                                     onChange={handleChange}
                                     placeholder={placeholder}
+                                    required
                                     className="bg-tertiary placeholder:text-secondary rounded-lg border-none px-6 py-4 font-medium text-white outline-none"
                                     {...(input === "message" && { rows: 7 })}
                                 />
@@ -134,16 +111,23 @@ const Contact = () => {
                     })}
                     <button
                         type="submit"
+                        disabled={loading}
                         className="bg-tertiary shadow-primary w-fit rounded-xl px-8 py-3 font-bold text-white shadow-md outline-none"
                     >
                         {loading ? "Sending..." : "Send"}
                     </button>
+                    <p role="status" aria-live="polite" className="text-secondary text-sm">
+                        {status}{" "}
+                        {showEmailFallback && (
+                            <span>{config.html.email}</span>
+                        )}
+                    </p>
                 </form>
             </motion.div>
 
             <motion.div
                 variants={slideIn("right", "tween", 0.2, 1)}
-                className="h-87.5 md:h-137.5 xl:h-auto xl:flex-1"
+                className="h-87.5 w-full min-w-0 md:h-137.5 xl:h-auto xl:flex-1"
             >
                 <EarthCanvas />
             </motion.div>

@@ -15,26 +15,24 @@ const Tech = () => {
         </h2>
       </div>
 
-      <div className="mt-10 flex flex-row flex-wrap justify-center gap-8">
-        {technologies.map((technology, index) => (
+      <div className="mt-10 grid w-full max-w-6xl gap-6 md:grid-cols-2">
+        {technologies.map((group, index) => (
           <motion.div
-            key={technology.name}
+            key={group.category}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05, duration: 0.4 }}
             viewport={{ once: true, amount: 0.2 }}
-            className="flex flex-col items-center"
+            className="rounded-2xl bg-black-100 p-6"
           >
-            <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-black-200 shadow-card">
-              <img
-                src={technology.icon}
-                alt={technology.name}
-                className="h-14 w-14 object-contain"
-              />
-            </div>
-            <p className="mt-3 text-center text-sm text-secondary">
-              {technology.name}
-            </p>
+            <h3 className="text-lg font-semibold text-white">{group.category}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {group.skills.map((skill) => (
+                <li key={skill} className="rounded-full bg-tertiary px-3 py-1.5 text-sm text-secondary">
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>

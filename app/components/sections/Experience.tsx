@@ -1,4 +1,3 @@
-// @ts-ignore
 import React from "react";
 import {
     VerticalTimeline,
@@ -25,11 +24,17 @@ const ExperienceCard: React.FC<TExperience> = (experience) => {
             iconStyle={{ background: experience.iconBg }}
             icon={
                 <div className="flex h-full w-full items-center justify-center">
-                    <img
-                        src={experience.icon}
-                        alt={experience.companyName}
-                        className="h-[60%] w-[60%] object-contain"
-                    />
+                    {experience.icon ? (
+                        <img
+                            src={experience.icon}
+                            alt={experience.companyName}
+                            className="h-[60%] w-[60%] object-contain"
+                        />
+                    ) : (
+                        <span aria-label={`${experience.companyName} mark`} className="font-bold text-black">
+                            {experience.companyName.slice(0, 1)}
+                        </span>
+                    )}
                 </div>
             }
         >
@@ -61,6 +66,11 @@ const Experience = () => {
     return (
         <>
             <Header useMotion={true} {...config.sections.experience} />
+            {config.sections.experience.content && (
+                <p className="text-secondary mt-4 max-w-3xl text-sm leading-6">
+                    {config.sections.experience.content}
+                </p>
+            )}
 
             <div className="mt-20 flex flex-col">
                 <VerticalTimeline>

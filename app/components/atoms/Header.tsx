@@ -11,7 +11,7 @@ interface IHeader {
 }
 
 export const Header: React.FC<IHeader> = ({ useMotion, p, h2 }) => {
-    const Content = () => (
+    const content = (
         <>
             <p className={styles.sectionSubText}>{p}</p>
             <h2 className={styles.sectionHeadText}>{h2}</h2>
@@ -20,9 +20,9 @@ export const Header: React.FC<IHeader> = ({ useMotion, p, h2 }) => {
 
     return useMotion === true ? (
         <motion.div variants={textVariant()}>
-            <Content />
+            {content}
         </motion.div>
     ) : (
-        <Content />
+        content
     );
 };

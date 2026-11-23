@@ -3,12 +3,11 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
 import { random } from "maath";
 import * as THREE from "three";
-import type { TypedArray } from "three";
 
-const Stars = (props: any) => {
+const Stars = () => {
     const ref = useRef<THREE.Points>(null!);
-    const [sphere] = useState<TypedArray>(() =>
-        random.inSphere(new Float32Array(5001), { radius: 1.2 })
+    const [sphere] = useState<Float32Array>(() =>
+        random.inSphere(new Float32Array(5001), { radius: 1.2 }) as Float32Array
     );
 
     useFrame((_state, delta) => {
@@ -20,7 +19,7 @@ const Stars = (props: any) => {
 
     return (
         <group rotation={[0, 0, Math.PI / 4]}>
-            <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
+            <Points ref={ref} positions={sphere} stride={3} frustumCulled>
                 <PointMaterial
                     transparent
                     color="#f272c8"

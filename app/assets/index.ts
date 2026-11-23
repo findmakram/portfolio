@@ -28,6 +28,7 @@ import firebase from "./tech/firebase.png";
 import fiverr from "./company/fiverr.png";
 import snorkelai from "./company/snorkelai.png";
 import outlierai from "./company/outlierai.png";
+import mercor from "./company/mercor.png";
 import frontendsimplified from "./company/frontendsimplified.png";
 
 import summarist from "./summarist.png";
@@ -66,6 +67,7 @@ export {
   fiverr,
   snorkelai,
   outlierai,
+  mercor,
   frontendsimplified,
   summarist,
   nftmarketplace,

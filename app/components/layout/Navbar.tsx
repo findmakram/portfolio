@@ -29,8 +29,7 @@ const Navbar = () => {
 
             sections.forEach((current) => {
                 const sectionId = current.getAttribute("id");
-                // @ts-ignore
-                const sectionHeight = current.offsetHeight;
+                const sectionHeight = (current as HTMLElement).offsetHeight;
                 const sectionTop =
                     current.getBoundingClientRect().top - sectionHeight * 0.2;
 
@@ -64,8 +63,8 @@ const Navbar = () => {
                 >
                     <img
                         src={logo.src}
-                        alt="logo"
-                        className="h-9 w-9 object-contain"
+                        alt="Makram Ibrahim home"
+                        className="h-11 w-11 rounded-full object-contain"
                     />
                     <p className="flex cursor-pointer text-[18px] font-bold text-white ">
                         {config.html.title}
@@ -85,12 +84,18 @@ const Navbar = () => {
                 </ul>
 
                 <div className="flex flex-1 items-center justify-end sm:hidden">
-                    <img
-                        src={toggle ? close : menu}
-                        alt="menu"
-                        className="h-7 w-7 object-contain"
+                    <button
+                        type="button"
+                        aria-label={toggle ? "Close navigation menu" : "Open navigation menu"}
+                        aria-expanded={toggle}
                         onClick={() => setToggle(!toggle)}
-                    />
+                    >
+                        <img
+                            src={toggle ? close.src : menu.src}
+                            alt=""
+                            className="h-7 w-7 object-contain"
+                        />
+                    </button>
 
                     <div
                         className={`${!toggle ? "hidden" : "flex"

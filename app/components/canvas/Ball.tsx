@@ -11,8 +11,8 @@ import {
 
 import CanvasLoader from "../layout/Loader";
 
-const Ball = (props: any) => {
-    const [decal] = useTexture([props.imgUrl]);
+const Ball: React.FC<{ imgUrl: string }> = ({ imgUrl }) => {
+    const [decal] = useTexture([imgUrl]);
 
     return (
         <Float speed={1.75} rotationIntensity={1} floatIntensity={2}>
@@ -31,7 +31,7 @@ const Ball = (props: any) => {
                     rotation={[2 * Math.PI, 0, 6.25]}
                     scale={1}
                     map={decal}
-                    // @ts-expect-error
+                    // @ts-expect-error drei's Decal forwards this Three.js material property.
                     flatShading
                 />
             </mesh>

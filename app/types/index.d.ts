@@ -9,7 +9,8 @@ export type TExperience = {
   iconBg: string;
   date: string;
   points: string[];
-} & Required<Omit<TCommonProps, "name">>;
+  icon?: string;
+} & Required<Omit<TCommonProps, "name" | "icon">>;
 
 export type TProject = {
   description: string;
@@ -19,6 +20,7 @@ export type TProject = {
   }[];
   image: string;
   sourceCodeLink: string;
+  liveDemoLink: string;
 } & Required<Pick<TCommonProps, "name">>;
 
 export type TTechnology = Required<Omit<TCommonProps, "title">>;

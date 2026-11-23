@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
     EarthCanvas,
     BallCanvas,
@@ -22,7 +21,6 @@ export {
     Tech,
     Experience,
     Works,
-    Feedbacks,
     Contact,
     CanvasLoader,
     EarthCanvas,

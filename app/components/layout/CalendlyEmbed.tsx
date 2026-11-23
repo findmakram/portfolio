@@ -1,5 +1,20 @@
 import Script from "next/script";
 
+type CalendlyWidgetOptions = {
+    url: string;
+    text: string;
+    color: string;
+    textColor: string;
+    branding: boolean;
+};
+
+declare global {
+    interface Window {
+        Calendly?: {
+            initBadgeWidget: (options: CalendlyWidgetOptions) => void;
+        };
+    }
+}
 
 const CalendlyEmbed = () => {
     return (
@@ -13,8 +28,8 @@ const CalendlyEmbed = () => {
                 src="https://assets.calendly.com/assets/external/widget.js"
                 strategy="afterInteractive"
                 onLoad={() => {
-                    if ((window as any).Calendly) {
-                        (window as any).Calendly.initBadgeWidget({
+                    if (window.Calendly) {
+                        window.Calendly.initBadgeWidget({
                             url: "https://calendly.com/findmak/consultation",
                             text: "Schedule time with me",
                             color: "#F97316",

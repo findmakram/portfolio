@@ -10,18 +10,8 @@ import {
   Tech,
   Works,
 } from "@/app/components";
-import { useEffect } from "react";
-import { config } from "./constants/config";
 import CalendlyEmbed from "./components/layout/CalendlyEmbed";
 import BackToTop from "./components/layout/BackToTop";
-
-declare global {
-  interface Window {
-    Calendly?: {
-      initBadgeWidget: (options: any) => void;
-    };
-  }
-}
 
 const ParticlesBackground = dynamic(
   () =>
@@ -40,21 +30,9 @@ const StarsCanvas = dynamic(
 );
 
 const App = () => {
-  useEffect(() => {
-    if (typeof document !== "undefined" && document.title !== config.html.title) {
-      document.title = config.html.title;
-    }
-  }, []);
-
   return (
 
     <div className="bg-primary relative z-0">
-      <link
-        rel="icon"
-        href="/icon?<generated>"
-        type="image/<generated>"
-        sizes="<generated>"
-      />
       <div className="relative min-h-screen">
         <ParticlesBackground className="absolute inset-0 z-0 h-full w-full min-h-screen" />
         <div className="relative z-10">
