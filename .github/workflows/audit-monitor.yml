@@ -1,0 +1,101 @@
+name: Audit endpoint monitor
+
+on:
+  schedule:
+    # Every 15 minutes. GitHub may delay scheduled runs under load.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: audit-endpoint-monitor
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://www.findmak.com
+  INCIDENT_TITLE: "Audit endpoint is failing"
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Liveness check
+        run: |
+          set -uo pipefail
+          code="000"
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 20 "$SITE_URL/api/health" 2>/dev/null)
+            code=${code:-000}
+            if [ "$code" = "200" ]; then
+              echo "Liveness check passed (attempt $attempt)."
+              head -c 300 /tmp/health.json
+              echo
+              exit 0
+            fi
+            echo "Liveness attempt $attempt returned $code."
+            sleep 10
+          done
+          echo "Liveness check failed. Last status: $code" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          exit 1
+
+      - name: End to end audit check
+        run: |
+          set -uo pipefail
+          response=$(curl -sS --max-time 45 -X POST "$SITE_URL/api/audit" \
+            -H "content-type: application/json" \
+            -d '{"url":"example.com"}' \
+            -w "\n%{http_code}" 2>/dev/null)
+          code=$(printf '%s' "$response" | tail -n1)
+          code=${code:-000}
+          payload=$(printf '%s' "$response" | sed '$d')
+          echo "Status: $code"
+          printf '%s' "$payload" | head -c 400
+          echo
+          if [ "$code" != "200" ]; then
+            echo "Audit check failed with status $code." >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            printf '%s\n' "$payload" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            exit 1
+          fi
+          if ! printf '%s' "$payload" | grep -q '"score"'; then
+            echo "Audit responded 200 but the payload had no score." >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            exit 1
+          fi
+          echo "End to end audit check passed."
+
+      - name: Open or update incident issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          body=$(printf 'The scheduled monitor failed against %s at %s.\n\nRun log: %s/%s/actions/runs/%s\n\nChecks cover `GET /api/health` (liveness) and a real `POST /api/audit` (end to end).' \
+            "$SITE_URL" "$(date -u +%FT%TZ)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 \
+            --json number,title --jq ".[] | select(.title == \"$INCIDENT_TITLE\") | .number" | head -n1)
+          if [ -n "$existing" ]; then
+            echo "Commenting on existing incident issue #$existing."
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            echo "Opening a new incident issue."
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$INCIDENT_TITLE" --body "$body"
+          fi
+
+      - name: Close incident issue on recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 \
+            --json number,title --jq ".[] | select(.title == \"$INCIDENT_TITLE\") | .number" | head -n1)
+          if [ -z "$existing" ]; then
+            echo "No open incident issue."
+            exit 0
+          fi
+          echo "Closing incident issue #$existing after a passing check."
+          gh issue close "$existing" --repo "$GITHUB_REPOSITORY" \
+            --comment "Recovered. The monitor passed at $(date -u +%FT%TZ)."
