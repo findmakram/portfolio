@@ -44,6 +44,7 @@ const Hero = () => {
                     <div className="mt-8 flex flex-wrap items-center gap-4">
                         <a
                             href={config.hero.primaryCta.href}
+                            data-audit-open
                             className="inline-flex w-fit rounded-lg bg-[#F97316] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
                         >
                             {config.hero.primaryCta.label}

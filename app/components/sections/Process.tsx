@@ -56,9 +56,10 @@ const Process = () => {
                 </p>
                 <a
                     href="#contact"
+                    data-audit-open
                     className="mt-6 inline-flex w-fit rounded-lg bg-[#F97316] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
                 >
-                    Book a free website audit
+                    Run the free audit
                 </a>
             </div>
         </>

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import {
   About,
+  AuditModal,
   Contact,
   Hero,
   Navbar,
@@ -49,6 +50,7 @@ const App = () => {
         <StarsCanvas />
       </div>
       <BackToTop />
+      <AuditModal />
       <CalendlyEmbed />
     </div>
   );
