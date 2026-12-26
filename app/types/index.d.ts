@@ -37,3 +37,26 @@ export type TMotion = {
   delay: number;
   duration: number;
 };
+
+export type TCaseStudy = {
+  name: string;
+  category: string;
+  service: string;
+  summary: string;
+  tags: string[];
+};
+
+export type TPricingTier = {
+  name: string;
+  price: string;
+  pages: string;
+  description: string;
+  features: string[];
+  featured: boolean;
+};
+
+export type TProcessStep = {
+  step: string;
+  title: string;
+  description: string;
+};

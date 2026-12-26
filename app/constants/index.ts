@@ -3,6 +3,9 @@ import type {
     TService,
     TExperience,
     TProject,
+    TCaseStudy,
+    TPricingTier,
+    TProcessStep,
 } from "@/app/types";
 
 import {
@@ -32,6 +35,14 @@ export const navLinks: TNavLink[] = [
         title: "Work",
     },
     {
+        id: "pricing",
+        title: "Pricing",
+    },
+    {
+        id: "process",
+        title: "Process",
+    },
+    {
         id: "contact",
         title: "Contact",
     },
@@ -39,19 +50,19 @@ export const navLinks: TNavLink[] = [
 
 const services: TService[] = [
     {
-        title: "Modern Frameworks",
+        title: "Website design and build",
         icon: web.src,
     },
     {
-        title: "State Management",
+        title: "Mobile apps",
         icon: mobile.src,
     },
     {
-        title: "Performance & Optimization",
+        title: "Web apps and integrations",
         icon: backend.src,
     },
     {
-        title: "Accessibility & Compliance",
+        title: "Ongoing care and support",
         icon: creator.src,
     },
 ];
@@ -234,4 +245,161 @@ const projects: TProject[] = [
     },
 ];
 
-export { services, technologies, experiences, projects };
+
+const caseStudies: TCaseStudy[] = [
+    {
+        name: "Outcome Legal",
+        category: "Law firm",
+        service: "Custom website",
+        summary:
+            "A custom site for a legal practice, built around clear service pages and an inquiry path that keeps prospective clients moving toward a consultation.",
+        tags: ["Web design", "Custom build", "Post-launch iteration"],
+    },
+    {
+        name: "Patient Pass",
+        category: "Dental care",
+        service: "Custom React app",
+        summary:
+            "A responsive application built to simplify dental care management for patients, with an interface designed to make a complicated process feel routine.",
+        tags: ["React", "Responsive", "Product UI"],
+    },
+    {
+        name: "Ship Handling Calculator",
+        category: "Maritime",
+        service: "React Native app",
+        summary:
+            "An offline-first mobile app that lets ship captains and navigators calculate handling parameters in the field, where a connection is not guaranteed.",
+        tags: ["React Native", "Expo", "Offline-first"],
+    },
+    {
+        name: "Jazzy Cleaning Services",
+        category: "Cleaning",
+        service: "Custom website",
+        summary:
+            "A clean, fast site for a residential and commercial cleaning company, structured so a first-time visitor can find services and request a quote without hunting.",
+        tags: ["Web design", "Custom build", "Local business"],
+    },
+    {
+        name: "African Catering Services",
+        category: "Food and events",
+        service: "E-commerce platform",
+        summary:
+            "An online ordering platform for a catering business, built to handle menu browsing, orders, and the seasonal spikes that come with event work.",
+        tags: ["E-commerce", "Web development", "Custom build"],
+    },
+    {
+        name: "Safari Worldwide",
+        category: "Travel",
+        service: "Custom website",
+        summary:
+            "A custom site for a travel business, designed to present destinations and packages in a way that turns browsing into inquiries.",
+        tags: ["Web design", "Custom build", "Content structure"],
+    },
+];
+
+const pricingTiers: TPricingTier[] = [
+    {
+        name: "Launch",
+        price: "$2,950",
+        pages: "Up to 4 pages",
+        description: "For a new or small business that needs a credible presence, fast.",
+        features: [
+            "Custom design, built for your brand",
+            "Mobile and desktop responsive",
+            "Contact form with email notifications",
+            "Analytics and search console setup",
+            "Local SEO foundation",
+            "Launch, training, and 30-day warranty",
+        ],
+        featured: false,
+    },
+    {
+        name: "Standard",
+        price: "$4,500",
+        pages: "Up to 8 pages",
+        description: "For an established local business that needs the website to generate leads.",
+        features: [
+            "Everything in Launch",
+            "Up to 8 fully designed pages",
+            "Conversion tracking on forms and calls",
+            "LocalBusiness schema and profile alignment",
+            "Two rounds of revisions included",
+            "Performance tuning before launch",
+        ],
+        featured: true,
+    },
+    {
+        name: "Growth",
+        price: "$6,750",
+        pages: "Up to 12 pages",
+        description: "For multi-location or service-heavy businesses with more to explain.",
+        features: [
+            "Everything in Standard",
+            "Up to 12 pages",
+            "Booking or CRM integration",
+            "Advanced local SEO setup",
+            "Content structure for multiple services",
+            "Priority scheduling",
+        ],
+        featured: false,
+    },
+];
+
+const carePlans = [
+    {
+        name: "Essential",
+        price: "$95",
+        includes: "Hosting, backups, security updates, uptime monitoring, 30 minutes of edits",
+    },
+    {
+        name: "Growth",
+        price: "$175",
+        includes: "Everything in Essential, plus an hour of edits and a monthly performance report",
+    },
+    {
+        name: "Partner",
+        price: "$325",
+        includes: "Everything in Growth, plus three hours of edits and a quarterly review",
+    },
+];
+
+const processSteps: TProcessStep[] = [
+    {
+        step: "01",
+        title: "Discovery",
+        description:
+            "We talk through your business, your customers, and the one action you want a visitor to take. You get a written plan, not a vague promise.",
+    },
+    {
+        step: "02",
+        title: "Site structure",
+        description:
+            "I map every page and how visitors move between them, built around what your customers actually search for. You approve it before design starts.",
+    },
+    {
+        step: "03",
+        title: "Content",
+        description:
+            "You send the text and images you have. I tell you exactly what is needed and edit what you send into something that reads well on a phone.",
+    },
+    {
+        step: "04",
+        title: "Design",
+        description:
+            "You see wireframes and full visual mockups of your site. Revisions happen in two defined rounds, and nothing gets built until you sign off.",
+    },
+    {
+        step: "05",
+        title: "Build",
+        description:
+            "I build the approved design in React and Next.js, wire up forms and tracking, and test it on real devices before you ever see a broken layout.",
+    },
+    {
+        step: "06",
+        title: "Launch and training",
+        description:
+            "The site goes live on your domain, you get a recorded walkthrough and a live training session, and defects are covered for thirty days.",
+    },
+];
+
+export { services, technologies, experiences, projects, caseStudies, pricingTiers, carePlans, processSteps };

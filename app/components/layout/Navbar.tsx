@@ -63,7 +63,7 @@ const Navbar = () => {
                 >
                     <img
                         src={logo.src}
-                        alt="Makram Ibrahim home"
+                        alt="Findmak home"
                         className="h-11 w-11 rounded-full object-contain"
                     />
                     <p className="flex cursor-pointer text-[18px] font-bold text-white ">

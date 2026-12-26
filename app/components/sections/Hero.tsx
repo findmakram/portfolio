@@ -21,7 +21,7 @@ const SocialIcon = ({ label }: { label: string }) => {
 
 const Hero = () => {
     return (
-        <section className={`relative mx-auto h-screen w-full`}>
+        <section className={`relative mx-auto min-h-screen w-full`}>
             <div
                 className={`absolute inset-0 mx-auto flex max-w-7xl flex-row items-center gap-5 ${styles.paddingX}`}
             >
@@ -31,20 +31,31 @@ const Hero = () => {
                 </div>
 
                 <div>
-                    <h1 className={`${styles.heroHeadText} text-white`}>
-                        {config.hero.name} <span className="text-[#F97316]">— Frontend Engineer</span>
-                    </h1>
-                    <p className={`${styles.heroSubText} text-white-100 mt-2`}>
-                        {config.hero.p[0]}
+                    <p className="mb-4 text-sm font-medium tracking-[0.2em] text-[#F97316] uppercase">
+                        {config.hero.eyebrow}
                     </p>
-                    <div className="mt-6 flex flex-wrap items-center gap-5">
+                    <h1 className={`${styles.heroHeadText} text-white`}>
+                        {config.hero.headline}{" "}
+                        <span className="text-[#F97316]">{config.hero.highlight}</span>
+                    </h1>
+                    <p className={`${styles.heroSubText} text-white-100 mt-4 max-w-2xl`}>
+                        {config.hero.sub}
+                    </p>
+                    <div className="mt-8 flex flex-wrap items-center gap-4">
                         <a
-                            href="/resume/Makram%20Musa%20Ibrahim%E2%80%93%20resume.pdf"
-                            download="Makram Musa Ibrahim– resume.pdf"
-                            className="inline-flex w-fit rounded-lg bg-[#F97316] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+                            href={config.hero.primaryCta.href}
+                            className="inline-flex w-fit rounded-lg bg-[#F97316] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
                         >
-                            Download Resume
+                            {config.hero.primaryCta.label}
                         </a>
+                        <a
+                            href={config.hero.secondaryCta.href}
+                            className="border-secondary hover:bg-tertiary inline-flex w-fit rounded-lg border px-6 py-3 text-sm font-semibold text-white transition-colors"
+                        >
+                            {config.hero.secondaryCta.label}
+                        </a>
+                    </div>
+                    <div className="mt-8 flex flex-wrap items-center gap-6">
                         <nav aria-label="Social links" className="flex items-center gap-4">
                             {["LinkedIn", "GitHub"].map((label) => {
                                 const link = config.socialLinks.find((item) => item.label === label);
@@ -64,12 +75,18 @@ const Hero = () => {
                                 );
                             })}
                         </nav>
+                        <a
+                            href={`mailto:${config.html.email}`}
+                            className="text-secondary text-sm transition-colors hover:text-[#F97316]"
+                        >
+                            {config.html.email}
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <div className="xs:bottom-10 absolute bottom-32 flex w-full items-center justify-center">
-                <a href="#about">
+            <div className="absolute bottom-10 flex w-full items-center justify-center">
+                <a href="#about" aria-label="Scroll to about section">
                     <div className="border-secondary flex h-16 w-8.75 items-start justify-center rounded-3xl border-4 p-2">
                         <motion.div
                             animate={{

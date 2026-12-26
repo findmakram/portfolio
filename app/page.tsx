@@ -4,10 +4,10 @@ import dynamic from "next/dynamic";
 import {
   About,
   Contact,
-  Experience,
   Hero,
   Navbar,
-  Tech,
+  Pricing,
+  Process,
   Works,
 } from "@/app/components";
 import CalendlyEmbed from "./components/layout/CalendlyEmbed";
@@ -41,9 +41,9 @@ const App = () => {
         </div>
       </div>
       <About />
-      <Experience />
-      <Tech />
       <Works />
+      <Pricing />
+      <Process />
       <div className="relative z-0">
         <Contact />
         <StarsCanvas />
