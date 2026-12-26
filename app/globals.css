@@ -78,3 +78,8 @@ body {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* Keep the scheduling badge from covering the audit modal. */
+body.audit-modal-open .calendly-badge-widget {
+    display: none !important;
+}

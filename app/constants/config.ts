@@ -9,10 +9,22 @@ type TConfig = {
         title: string;
         fullName: string;
         email: string;
+        phone: string;
+        location: string;
     };
     hero: {
-        name: string;
-        p: string[];
+        eyebrow: string;
+        headline: string;
+        highlight: string;
+        sub: string;
+        primaryCta: {
+            label: string;
+            href: string;
+        };
+        secondaryCta: {
+            label: string;
+            href: string;
+        };
     };
     contact: {
         form: {
@@ -36,24 +48,38 @@ type TConfig = {
     }[];
     sections: {
         about: Required<TSection>;
-        experience: TSection;
         works: Required<TSection>;
+        pricing: Required<TSection>;
+        process: Required<TSection>;
+        experience: Required<TSection>;
     };
 };
 
 export const config: TConfig = {
     html: {
-        title: "me@findmak.com",
-        fullName: "Makram Musa Ibrahim",
+        title: "Findmak",
+        fullName: "Findmak",
         email: "me@findmak.com",
+        phone: "(385) 259-3959",
+        location: "Salt Lake City, Utah",
     },
     hero: {
-        name: "Makram Musa Ibrahim",
-        p: ["Frontend-focused software engineer with 3+ years building responsive web and mobile applications."]
+        eyebrow: "Web development for local businesses",
+        headline: "Websites that turn",
+        highlight: "local searches into customers.",
+        sub: "Findmak designs and builds fast, custom websites for Utah businesses. Fixed prices, clear timelines, and a site that actually brings in work.",
+        primaryCta: {
+            label: "Book a free website audit",
+            href: "#contact",
+        },
+        secondaryCta: {
+            label: "See pricing",
+            href: "#pricing",
+        },
     },
     contact: {
-        p: "Get in touch",
-        h2: "Contact.",
+        p: "Start with a free audit",
+        h2: "Let's talk.",
         form: {
             name: {
                 span: "Your Name",
@@ -62,7 +88,7 @@ export const config: TConfig = {
             email: { span: "Your Email", placeholder: "What's your email?" },
             message: {
                 span: "Your Message",
-                placeholder: "What do you want to say?",
+                placeholder: "Tell me about your business and what you need.",
             },
         },
     },
@@ -73,19 +99,29 @@ export const config: TConfig = {
     ],
     sections: {
         about: {
-            p: "Introduction",
-            h2: "Overview.",
-            content: `I’m a frontend-focused software engineer with 3+ years of experience building responsive web and mobile applications with React, Next.js, and TypeScript. I specialize in React, Next.js, TypeScript, React Native and Node.js, from polished front ends to the APIs, payments and databases behind them.`,
-        },
-        experience: {
-            p: "What I have done so far",
-            h2: "Work Experience.",
-            content: `I have worked in various roles, contributing to the development of web and mobile applications. My experience includes working with modern frontend frameworks and backend technologies.`,
+            p: "What I do",
+            h2: "Built by the person you talk to.",
+            content: `Findmak is a one-person studio, and that is the point. You work directly with the developer building your site from the first call to launch day. No account managers, no handoffs, no junior team learning on your project. I build custom sites with React and Next.js, set them up to be found in local search, and make sure the phone actually rings. Most of my work comes from referrals.`,
         },
         works: {
-            p: "My work",
-            h2: "Projects.",
-            content: `Selected projects that reflect my engineering experience, including product interfaces, subscription flows, and application performance work.`,
+            p: "Selected work",
+            h2: "Recent projects.",
+            content: "A sample of what I have built for clients across Utah and beyond.",
+        },
+        pricing: {
+            p: "Pricing",
+            h2: "Fixed prices.",
+            content: "Every project is quoted as a fixed price before work starts. No hourly surprises, no scope creep, no invoices that grow as the project does.",
+        },
+        experience: {
+            p: "Experience",
+            h2: "Where I have worked.",
+            content: "Retained from the previous portfolio and not rendered on this site.",
+        },
+        process: {
+            p: "How it works",
+            h2: "Six weeks, start to launch.",
+            content: "A standard site goes live five to six weeks after kickoff. Here is exactly what happens in that time.",
         },
     },
 };
